@@ -6,46 +6,36 @@
 
 ## Current snapshot
 
+**Build progress** `██░░░░░░░` **22% · 2 of 9 milestones**. Each completed milestone counts once. The bar measures acceptance criteria, not hours. Update this section and the log with each milestone.
+
 | Field | Last verified state |
 |---|---|
-| Updated | 2026-12-22 · Australia/Sydney |
-| Author | Codex · initial documentation |
-| Repository | [natemallett5-hub/Youtube-Automation](https://github.com/natemallett5-hub/Youtube-Automation) · intended default branch `main` |
-| Revision context | Initial documentation set. No implementation commit established. Check the current Git history at session start. |
-| Objective | Build a reusable system for original 18–90 minute narrated videos. Start with an anime pilot and design for multiple channel profiles. |
-| Active milestone | **M0 — reproducible offline baseline** |
-| Completed here | The build plan, project rules and this handover. No renderer or assets are bundled with these three files. |
-| Verified separately | A standalone four-scene demo rendered successfully from a fresh extraction. See the evidence below. |
-| Current blocker | None for M0. Use generated fixtures if the separate archive is unavailable. |
-| Spend and publishing | No paid run or YouTube posting is needed for the next task. Keep both disabled. |
-| Next deliverable | A clean-checkout offline render command and a repeatable integration test. |
+| Updated | 2026-12-22 · Australia/Sydney · Codex |
+| Repository | [natemallett5-hub/Youtube-Automation](https://github.com/natemallett5-hub/Youtube-Automation) · main |
+| Base | `a5ca51f` · initial rules and handover |
+| Objective | Original 18–90 minute narrated videos, starting with one anime pilot |
+| Completed | M0 offline render and M1 validation, revision isolation and safe outputs |
+| Upcoming | M2 narration, timing edits, provider cache and budget tests, then M3 event-based asset review |
+| Spend and publishing | Zero spend. No remote generation or YouTube publishing. |
+| Blocker | None for local development. No production media or paid service credentials required for tests. |
 
-## Next session · M0
+## Reproduce M0 and M1
 
-1. Read [AGENTS.md](AGENTS.md) and the M0 row in [BUILD_PLAN.md](BUILD_PLAN.md). In a checkout, inspect the current state before creating files.
+Read [the quick start](README.md) and use fresh fixture and output locations. Python 3.12.16 and FFmpeg 7.1.6 were used for verification.
 
-   ```sh
-   git status --short --branch
-   git log -1 --oneline
-   git ls-files
-   python3 --version
-   ffmpeg -version
-   ffprobe -version
-   ```
+```sh
+python3 -m studio fixture fixtures/demo
+python3 -m studio render fixtures/demo/job.json
+python3 -m unittest discover -s tests -v
+```
 
-2. If a renderer already exists, run its documented tests first. If only the Markdown files exist, add a minimal Python runner, a four-scene offline fixture, an integration test, setup instructions and ignore rules for outputs, caches, local credentials and private media.
-3. Use the separate starter only if available from a trusted project source. Its input is a JSON array of scenes. The example below is illustrative. The named assets are not included with the docs.
+The four generated colour cards and WAV tones produce 370 frames, 14.80 seconds on both streams and four SRT cues. Check `runs/example/timing/v1/` for the verified MP4, WAV, SRT and JSON. Eight tests covered the baseline, bad jobs, missing media, symlink escapes, timing, video trims, two jobs and a simulated final verification failure. The previous cut survived. Keep each revision immutable.
 
-   ```json
-   [
-     {"text": "Watch the distance.", "visual": "assets/01.png", "audio": "assets/01.wav"},
-     {"text": "Now watch the feet.", "visual": "assets/ring.mp4", "start": 2.5, "audio": "assets/02.wav"}
-   ]
-   ```
+## Next session · M2
 
-4. **Without the starter**, generate four original colour cards and local WAV tones of 2, 3, 4 and 5 seconds. Use captions such as “Test tone 1”. At 25 fps, add five silent frames after each take. Expect 370 frames, 14.80 seconds and four ordered cues. This tests timing only. Do not report it as a narration test.
-5. Verify the result in a fresh output directory. Confirm that missing audio fails before the first render and that a failed test cannot damage a previous good file. Document the actual commands and results here.
-6. Mark M0 complete only after someone can reproduce it from repository contents. Then start M1 with input validation and job isolation. A standalone ZIP test alone does not complete M0.
+- Use `studio/render.py` and `studio/job.py` for a three-minute timing example with multiple shots per take. Replace one take and check every downstream cue, including the final end time.
+- Add an offline voice adapter and a mock billable adapter with input-aware caching and a hard spend cap. Avoid live paid calls. Record tests and limitations here.
+- Report progress as completed milestones out of nine with completed and upcoming tasks in updates. Preserve the distinction between offline fixtures and a real production.
 
 ## Evidence from the separate prototype
 
@@ -77,7 +67,7 @@ ffmpeg -v error -xerror -i recap.mp4 -f null -
 | Timing | 537 frames. Last caption ends at 21.28 seconds, followed by five frames of silence. |
 | Limitations | One visual per take, fixed output names, no word alignment, no rights catalogue, no budget guard and no long-form reliability test. |
 
-**Independent timing check.** Running the same external renderer with four generated colour cards and test tones produced 370 frames, four cues and 14.80 seconds on both streams. The export decoded successfully. The fixture generator and renderer still need to be made reproducible in the repository.
+**Independent timing check.** Running the same external renderer with four generated colour cards and test tones produced 370 frames, four cues and 14.80 seconds on both streams. The export decoded successfully. The repository now includes its own fixture generator and renderer.
 
 ## Decisions and unresolved items
 
@@ -85,7 +75,7 @@ ffmpeg -v error -xerror -i recap.mp4 -f null -
 |---|---|---|
 | One shared engine with per-channel profiles | Proposed architecture | Test isolation with synthetic profiles before real expansion. |
 | First editorial pilot | Proposed | Ippo technique essay, 24 minutes, 3,960 words at 165 words per finished minute. Check episode evidence before narration. |
-| First engineering stack | Proposed | Python and FFmpeg keep local tests reproducible. No cloud account needed for M0. |
+| First engineering stack | Implemented for local cuts | Python and FFmpeg keep local tests reproducible. No cloud account needed for M0. |
 | Voice provider, source permissions and budget | Open before live production | Confirm licensed voice, approved materials and spending scope before using paid services or real media. |
 | Publishing and analytics | Deferred | Keep the first deliverable local. No destination channel or upload schedule has been selected. |
 
@@ -94,6 +84,7 @@ ffmpeg -v error -xerror -i recap.mp4 -f null -
 | Date | Contributor | Work and evidence | Next action |
 |---|---|---|---|
 | 2026-12-22 | Codex | Drafted the three repository documents and verified the separate offline demo. No production build claimed. | Implement and test M0 in the repository. |
+| 2026-12-22 | Codex | M0 and M1 implemented in studio/ with README and eight tests. | Build the timing and speech tests for M2. |
 
 ## Update template
 
