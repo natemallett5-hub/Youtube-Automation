@@ -12,7 +12,7 @@
 |---|---|
 | Updated | 2026-12-22 · Australia/Sydney · Claude |
 | Repository | [natemallett5-hub/Youtube-Automation](https://github.com/natemallett5-hub/Youtube-Automation) · main |
-| Base | `47b3bda` on main. This work is on branch `ippo-feint-cut` |
+| Base | `fa6b817` on main · benchmark edit, free narrator and updated docs merged |
 | Objective | Original 18–90 minute narrated videos, starting with one anime pilot |
 | Completed | M0 offline render, M1 isolated validated jobs and M2 speech, timing and mock cost checks |
 | Upcoming | A whole YouTube video at the quality of `ippo-feint-v4-60fps`, which the owner has approved as the benchmark. Start with M3. |
