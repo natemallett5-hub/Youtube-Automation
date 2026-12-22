@@ -12,12 +12,12 @@
 |---|---|
 | Updated | 2026-12-22 · Australia/Sydney · Codex |
 | Repository | [natemallett5-hub/Youtube-Automation](https://github.com/natemallett5-hub/Youtube-Automation) · main |
-| Base | `cb85ebb` · pronunciation correction |
+| Base | `c2a7ad5` · illustrated pilot |
 | Objective | Original 18–90 minute narrated videos, starting with one anime pilot |
 | Completed | M0 offline render, M1 isolated validated jobs and M2 speech, timing and mock cost checks |
-| Upcoming | Cut the 90-second essay from owner-supplied footage when available. M3–M8 remain paused. |
+| Upcoming | Edit the uploaded fights into a 90-second essay on the feint that opens up the Dempsey Roll. M3–M8 remain paused. |
 | Spend and publishing | No paid calls or YouTube publishing authorised. Keep review media private. |
-| Blocker | The illustrated cut passed technical checks. Creative approval remains open. Need episode footage for the actual exchanges. Reference playback was limited to previews and transcripts. |
+| Blocker | Four private uploads inspected. The original Sawamura exchange was not identified. Use the confirmed Ponchai and Sendo material. Creative review pending. |
 
 ## Reproduce M0 and M1
 
@@ -55,6 +55,14 @@ python3 -m unittest discover -s tests -p 'long_*.py' -v
 3. Review the rendered video for narrative, speech, picture, transitions, captions and mix. Record each reviewed revision, its defects, the changes made and the result. Keep revising until it is comparable or an external dependency requires owner action. A render alone does not pass this check.
 4. Record the quality decision separately from technical tests. Automate only what survives review.
 
+### Episode footage · current edit
+
+The four uploads contain 651.08 seconds of video before trimming, including titles, credits and overlapping sequences. The available fights support a new opening question about the feint before the Gazelle Punch. Preserve the earlier illustrated pilot as a separate revision. Use the training file for the bag and practice cutaways. The square short is optional. Keep original files private and source audio muted. An upload enables this private edit. Clear distribution separately.
+
+- First Dempsey Roll file, around 1:45–2:50 and 3:15–3:35. The weave and weight transfer lead into the finish against Ponchai. See the [episode 62 exchange with the coach](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e62&tv-show=hajime-no-ippo-2000).
+- Sendo file, around 1:22–1:40 and 2:20–3:15. Check the closing distance, body shot, guard reaction, rising punch and finish in sequence. The guard is particularly clear at 2:28–2:32. See the [episode 75 account of the combination](https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e75&tv-show=hajime-no-ippo-2000). The upload is a recap edit, so use its own clock.
+- Test a visual callback. Show the feint once in the opening, then let the viewer follow the gloves through the same movement in context. The claim about its importance is the narrator's reading.
+
 ### Illustrated pilot · reviewed 22 December 2026
 
 [Reference timing and creative brief](REFERENCE_NOTES.md) · See the private deliverables `Ippo-90s.mp4`, `Ippo-90s.srt` and `Ippo-Edit-Kit.zip` in the original work session. They are outside version control. If resuming in another environment, request the edit kit with the source footage. It contains local rebuild scripts and separate narration, music, effects and mix tracks. The repository renderer has not integrated this one-off edit.
@@ -63,7 +71,7 @@ python3 -m unittest discover -s tests -p 'long_*.py' -v
 - **Reviewed pass.** Listened to the entire exported soundtrack, inspected the midpoint of all 59 shots and sampled picture and audio together at five-second picture intervals. The 247 words give 164.7 words per finished minute. The opening test, guard viewpoint, missing impact and leg examination make the argument readable. The 34 unique illustrations use original demonstration athletes. Repeated poses and camera moves cannot show the full continuous counter. No claim of visual parity or release approval. The source comparison cannot establish audio parity either.
 - **Verified.** FFprobe reported H.264, 1920 × 1080, 25 fps, 2,250 frames and AAC stereo at 48 kHz. Both streams measured 90.000 s. FFmpeg full decode with `-xerror` passed. EBU R128 measured −14.3 LUFS integrated and −1.9 dBTP. All 88 phrases matched the 247 display words and landed on frame boundaries without overlap. The 34-file ZIP passed integrity testing. A fresh extraction reproduced the voice WAV and both caption files byte for byte. The 59 shot and 18 source selection ranges each cover 0–90 s without gaps.
 - **Rebuild.** In a fresh private extraction, read README.md. Use Python 3.12, NumPy 2.3.5, SciPy 1.17.0, Open Sans Extrabold and FFmpeg 7.1.6. Run `python3 edit.py`, `python3 timing.py`, `python3 score.py`, `bash encode.sh Ippo-90s` and `python3 check.py` in order. Preserve the reviewed MP4 separately. Its SHA-256 is `0239a51d91c31b0501a747fac9057c67821243fd93238481d6f7e66ea85a4384`.
-- **Next action.** Accept a longer upload without asking for pre-trimmed clips. Begin with Source-selects.csv inside the private kit. Inspect the actual footage, record source timecodes and usage scope, distinguish the first miss from the later adjustment, and check the leg examination. Use the reviewed audio timeline as a starting point. Keep unresolved shots flagged. Verify the replacement cut end to end. No YouTube upload or new spending authorised.
+- **Earlier handoff, superseded by the four uploads.** Accept a longer upload without asking for pre-trimmed clips. Begin with Source-selects.csv inside the private kit. Inspect the actual footage, record source timecodes and usage scope, distinguish the first miss from the later adjustment, and check the leg examination. Use the reviewed audio timeline as a starting point. Keep unresolved shots flagged. Verify the replacement cut end to end. No YouTube upload or new spending authorised.
 
 ## Deferred · M3 after the creative review
 
@@ -126,6 +134,7 @@ ffmpeg -v error -xerror -i recap.mp4 -f null -
 | 2026-12-22 | Codex | Owner corrected pronunciation to ee-po. Regenerated all four affected takes in AI Voice Generator and realigned 247 words with PocketSphinx 5.0.4. | Confirm pronunciation and cut to the new audio. |
 | 2026-12-22 | Codex | Reviewed the rough voice, corrected the title pronunciation and adjusted the count. | Check the final exported mix and picture. |
 | 2026-12-22 | Codex | Reviewed the complete 90-second soundtrack and sampled every illustrated shot. Technical checks passed. Created and tested the private edit kit. | Await longer footage to replace the illustrations and reassess motion. |
+| 2026-12-22 | Codex | Inspected four uploaded videos and matched two exchanges to the episode accounts. Reframed the test around the Sendo feint. | Narrate the revised script and edit the actual footage. |
 
 ## Update template
 
