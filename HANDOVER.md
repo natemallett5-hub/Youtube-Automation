@@ -12,12 +12,12 @@
 |---|---|
 | Updated | 2026-12-22 · Australia/Sydney · Codex |
 | Repository | [natemallett5-hub/Youtube-Automation](https://github.com/natemallett5-hub/Youtube-Automation) · main |
-| Base | `a32f526` · M0 and M1 implementation |
+| Base | `2f4ee77` · M0–M2 complete |
 | Objective | Original 18–90 minute narrated videos, starting with one anime pilot |
 | Completed | M0 offline render, M1 isolated validated jobs and M2 speech, timing and mock cost checks |
-| Upcoming | M3 visual matching and review, then M4 evidence-backed writing |
-| Spend and publishing | Zero spend. No remote generation or YouTube publishing. |
-| Blocker | None for local development. No production media or paid service credentials required for tests. |
+| Upcoming | Quality first · 90-second Hajime no Ippo essay. M3–M8 are paused. |
+| Spend and publishing | No paid calls or YouTube publishing authorised. Keep review media private. |
+| Blocker | The technical demo failed the creative comparison. Verify the references and review the actual edit before making any quality claim. |
 
 ## Reproduce M0 and M1
 
@@ -46,7 +46,16 @@ python3 -m unittest discover -s tests -p 'long_*.py' -v
 - **Manual check** — The offline pipeline produced a separate 20.76-second boxing diagram preview, 519 frames, matching audio and video durations. The preview and graphics are external to the repository.
 - **Limits** — Scene-level captions only. A revised cut re-encodes all visuals. Budget and unknown outcomes are in-memory simulations. A durable ledger and explicit spending authority are needed before connecting a paid service. No long-form episode, production TTS, live channel integration or upload has been tested.
 
-## Next session · M3
+## Current priority · quality before scale
+
+**Owner direction** — Keep the technical baseline. Pause general feature work until a 90-second Hajime no Ippo essay demonstrates the intended viewing experience. Report creative validation separately from engineering completion.
+
+1. Revisit the reference openings, especially the Rick Grimes and Captain America fighting-style essays. Record timings and distinguish observations from editorial choices. If playback fails, limit claims to available evidence.
+2. Create an original hook, argument and payoff. Direct the narrator, use story-specific permitted imagery, cut to the words and mix music and effects around the narration. Avoid the prior static technical demo approach.
+3. Review the rendered video for narrative, speech, picture, transitions, captions and mix. Record each reviewed revision, its defects, the changes made and the result. Keep revising until it is comparable or an external dependency requires owner action. A render alone does not pass this check.
+4. Record the quality decision separately from technical tests. Automate only what survives review.
+
+## Deferred · M3 after the creative review
 
 1. Read the M3 acceptance row in [BUILD_PLAN.md](BUILD_PLAN.md). Start a separate asset catalogue and matching module alongside `studio/job.py`. Keep the current explicit render manifest usable.
 2. Map each requested beat to an event, opponent, reveal time and required length. Filter by allowed channel, usage record, event, reveal order and clip bounds before ranking. Track repeated ranges. Produce a permitted fallback or a review item with a reason for each miss.
@@ -102,6 +111,7 @@ ffmpeg -v error -xerror -i recap.mp4 -f null -
 | 2026-12-22 | Codex | Drafted the three repository documents and verified the separate offline demo. No production build claimed. | Implement and test M0 in the repository. |
 | 2026-12-22 | Codex | M0 and M1 implemented in studio/ with README and eight tests. | Build the timing and speech tests for M2. |
 | 2026-12-22 | Codex | M2 local narration, scoped take cache, mock budget checks and three-minute retiming passed. | Implement M3 matching and review. |
+| 2026-12-22 | Codex | Owner prioritised a reviewed 90-second cut over further automation. Engineering stays at 3/9. | Examine the references and develop the first editorial cut. |
 
 ## Update template
 

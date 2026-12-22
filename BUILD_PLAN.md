@@ -71,7 +71,7 @@ This illustrates the intended interface. The existing standalone renderer accept
 
 ## 3. Build sequence and acceptance tests
 
-Proceed in order unless the owner changes priorities. Each milestone should leave a working, testable path. Short technical fixtures are exempt from the production runtime range.
+**Priority change · 2026-12-22.** After M2, pause M3–M8 to produce and review a 90-second Hajime no Ippo benchmark against the reference openings. Use the [handover](HANDOVER.md) for creative review status and next steps. Resume expansion only after that review. Each milestone should leave a working, testable path. Short technical fixtures are exempt from the production runtime range.
 
 | ID | Deliverable | Acceptance test |
 |---|---|---|

@@ -52,5 +52,5 @@ Applies throughout this repository. Read [HANDOVER.md](HANDOVER.md) for verified
 
 - Test the changed behaviour, including a relevant failure path. For rendering, inspect streams and decode the result. For an adapter, test offline mode, retries and budget refusal. For a schema change, include a migration or a clear incompatibility error.
 - Report exactly what passed, failed or remains untested. Distinguish mocked providers from live runs, prototypes from production and forecasts from measured outcomes.
-- Keep [BUILD_PLAN.md](BUILD_PLAN.md) for roadmap changes, this file for durable rules and [HANDOVER.md](HANDOVER.md) for current operational state. Update the handover after material work or when a blocker changes. Never manufacture commit IDs, test results or approvals.
+- Keep [BUILD_PLAN.md](BUILD_PLAN.md) for roadmap changes, this file for durable rules and [HANDOVER.md](HANDOVER.md) for current operational state. Include a HANDOVER.md update in every project commit. Record each official decision, reviewed cut, test result or change of blocker with its evidence and next action. Keep unreviewed scratch work local. Never manufacture commit IDs, test results or approvals.
 - A change is complete when its acceptance test passes, relevant docs agree with the implementation, outputs are recoverable and the next contributor has a specific place to resume.
