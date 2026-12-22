@@ -28,7 +28,7 @@ Applies throughout this repository. Read [HANDOVER.md](HANDOVER.md) for verified
 ## 4. Protect credentials, data and budgets
 
 - Keep keys, cookies, OAuth tokens, account details and private source material out of version control, prompts, logs, fixtures and handovers. Use local environment variables or a secret manager. Provide placeholders only.
-- Keep generated exports, caches, private assets, sound libraries, model files and local databases out of commits. This repository is public. Commit only small, distributable fixtures or deterministic fixture generators. Check staged changes before publishing a repository update.
+- Keep generated exports, caches, private assets, sound libraries, model files and local databases out of commits. This repository is public. The owner has said that finished videos must not be pushed here. Commit only small, distributable fixtures or deterministic fixture generators. Check staged changes before publishing a repository update.
 - Default to zero paid spend unless the owner has authorised spending for that scope. Estimate usage, check the remaining job and channel budgets, record real charges separately and stop additional paid work at the limit. Continue useful offline work.
 - Send only the data needed by an authorised service. Never pass a whole episode, private library or credentials to a provider just because an adapter supports it. Use mocks in automated tests.
 - Keep draft creation, upload and public release distinct. Default to local export. Before any authorised upload, verify the channel, exact revision, visibility, timing and existing remote ID. Never silently switch accounts or repeat an uncertain submission.

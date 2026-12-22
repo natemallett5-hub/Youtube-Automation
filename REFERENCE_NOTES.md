@@ -38,7 +38,34 @@ The YouTube player stalled at zero during continuous playback. The transcript pa
 
 - Rick around 0:20 shows an inset over a softened background and a short bold caption. At 0:44 a close action shot fills the preview. At 1:30 the angle changes to an overhead wide. Both latter samples show a three-word white phrase with a substantial dark edge at lower centre.
 - Captain America at 0:11 shows a rectangular scene inset inside a softened field. No phrase is visible there.
-- Continuous motion, average shot duration, exact fonts, voice timbre, music, loudness and effect levels remain unmeasured. Do not present local mix settings or edits as measured properties of these channels.
+- For the two fighting-style videos, shot length and motion are now measured below. Exact fonts, voice timbre, music, loudness and effect levels remain unmeasured. Do not present local mix settings or edits as measured properties of these channels.
+
+## Cuts, stills and clips · measured from playback
+
+Both fighting-style videos were played in a browser on 22 December 2026 and sampled 10 to 20 times a second. This replaces the earlier note that shot length and motion were unmeasured.
+
+| Measure | Rick · whole video, 26:38 | Captain America · 13:24 of 29:40 |
+|---|---:|---:|
+| Shots | 700 | 408 |
+| Average shot | 2.3 s | 2.0 s |
+| Middle half of shots | 1.8–2.6 s | 0.8–2.6 s |
+| Nine in ten are shorter than | 3.2 s | 4.1 s |
+| No movement once the camera move is removed | about 50% of the time | about 30% of the time |
+| Slight movement | 18% | 13% |
+| Clear movement | about a third | about 60% |
+| Stills with a slow zoom | 96% | 51% |
+
+**How Rick's video uses stills**
+
+- The pace never lets up. Every full minute has 22 to 31 cuts, and stills fill 40% to 61% of every two-minute stretch.
+- A typical still lasts 2.3 s and nine in ten are under about 3 s. They cut as fast as clips. The longest run of stills in a row was seven.
+- Zoom is about 4 to 5% a second.
+- Three kinds recur. A character cut out and placed over a different background, a picture in a thin rounded frame over a softened background, and a plain full-screen frame with a zoom.
+- Captions show one to four words at a time.
+
+**How Captain America's differs.** Nearly everything sits in a frame on a coloured textured border. It relies on real clips, uses bursts under a second for action and adds occasional title cards and maps.
+
+**Limits.** Sampling covers 0:00–7:24, 13:20–16:20 and 22:30–25:30 of the Captain America video, because faster playback dropped frames elsewhere. Very soft cuts can be missed and violent action can add false ones. A hand count of one 43-second stretch gave about 22 shots against 21 detected. A clip in which nothing moves counts as a still. Music and sound were not measured. A visible viewer comment on the Rick video criticises its script for repeating "it's not X, it's Y", so avoid that pattern.
 
 ## Ippo editorial test
 
@@ -58,6 +85,8 @@ Recorded on 22 December 2026 against the [Sendo feint cut](edits/ippo-feint/READ
 | Generated booms and hits | "a bit much", mainly the deep bass and impacts | Avoid |
 | Punches lifted from the anime | "sounds like lasers" | Avoid |
 | 25 fps with repeated frames | "kind of laggy" | Deliver at 60 fps |
+| Manga-style panels made from anime frames, cut-outs and an ink wipe into colour | "really good", on a 15-second test | Use for stills in the full video. Black and white build-up, colour on the hit. Built with `edits/shared/panels.py`. Do not call them official manga pages. |
+| Narrator | Approved, with "a bit more tonality" wanted. Not urgent. | Later, try a blend with less `am_onyx`, which has the flattest pitch, and compare short samples. |
 | Ippo pronounced ee-po | Requested | Keep `Eepo` in the `say` list, `Ippo` on screen |
 
 The owner approved the whole cut as the quality bar, with minor tweaks possible later. Match its narrator, pacing, captions, callouts and score in longer videos unless told otherwise. One approval of a short cut does not prove the same pace holds for 18 minutes, so review the first chapter early.

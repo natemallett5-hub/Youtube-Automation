@@ -12,7 +12,7 @@
 |---|---|
 | Updated | 2026-12-22 · Australia/Sydney · Claude |
 | Repository | [natemallett5-hub/Youtube-Automation](https://github.com/natemallett5-hub/Youtube-Automation) · main |
-| Base | `fa6b817` on main · benchmark edit, free narrator and updated docs merged |
+| Base | `17b95e8` on main, plus the panel tools and reference measurements |
 | Objective | Original 18–90 minute narrated videos, starting with one anime pilot |
 | Completed | M0 offline render, M1 isolated validated jobs and M2 speech, timing and mock cost checks |
 | Upcoming | A whole YouTube video at the quality of `ippo-feint-v4-60fps`, which the owner has approved as the benchmark. Start with M3. |
@@ -112,9 +112,17 @@ The four uploads contain 651.08 seconds of video before trimming, including titl
 
 ## Next steps · one full video at benchmark quality
 
-At the benchmark's pace, an 18-minute video needs about 2,800 words and 590 shots. A 24-minute one needs about 3,800 words and 790 shots. The four clips hold 651 seconds in total, including titles and overlaps, and this cut already used the best of them.
+The owner wants manga panels and freeze-frames alongside clips. [Measured reference videos](REFERENCE_NOTES.md) support that, since the closest one is about half stills. Plan an 18-minute video at 2.2 seconds a shot.
 
-1. Agree the topic, length and footage with the owner. The planned topic is in [BUILD_PLAN.md](BUILD_PLAN.md).
+| Part | Shots | Screen time |
+|---|---:|---:|
+| Moving clips | about 245 | 9 min |
+| Stills, all with slow movement | about 245 | 9 min |
+| Total | about 490 | 18 min, about 2,800 words |
+
+A starting split for the stills is 100 manga-style panels, 90 anime freeze-frames or cut-outs and 55 framed pictures or diagrams. That split is a proposal, not a measurement. Stills should change every two to three seconds like clips. The four supplied clips hold 651 seconds in total, including titles and overlaps, and the benchmark already used the best of them. Panels are redrawn from the supplied anime by [panels.py](edits/shared/panels.py), so no manga scans are needed. They carry the same rights risk as the footage. Real pages must come from copies the owner has bought, never from scan sites. By chapter title, the end of the Sendo rematch is in volume 30 of the Japanese edition.
+
+1. Agree the topic, length and footage with the owner. Ippo vs Sendo at 18 minutes is proposed, not confirmed. The 15-second manga-style test passed. The planned topic is in [BUILD_PLAN.md](BUILD_PLAN.md).
 2. Build M3 below, starting with a shot log that records source cuts and what each shot shows.
 3. Tie shots and effects to spoken words in place of fixed frames, so a script change does not mean re-cutting by hand.
 4. Move word-timed captions, the music and effects mix, and 60 fps into `studio/` in small tested steps, with chapters that can resume.
@@ -190,6 +198,8 @@ ffmpeg -v error -xerror -i recap.mp4 -f null -
 | 2026-12-22 | Claude | Owner asked for lighter effects from the clips. Rendered `ippo-feint-v3-60fps`. Release checks passed. | Owner reviews the sound. |
 | 2026-12-22 | Claude | Owner rejected the clip sounds and supplied the AVA punch pack. Rendered `ippo-feint-v4-60fps`. Release checks passed. | Owner reviews the sound. |
 | 2026-12-22 | Owner | Approved the v4 sound, then the whole cut for now with minor tweaks possible later. Asked for all documents to be updated and for a whole video at this quality. | Agree topic, length and footage, then build M3. |
+| 2026-12-22 | Claude | Measured cuts and motion in the two fighting-style references by playing them. The closest match is about half stills, at 2.3 seconds a shot. | Get manga pages for the 15-second test. |
+| 2026-12-22 | Claude | Made a 15-second manga-style test from the Sendo clip. Owner called it really good and wants more tone in the voice later. Saved the panel tools with tests. | Confirm the topic, then write the full script. |
 
 ## Update template
 
