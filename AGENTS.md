@@ -28,7 +28,7 @@ Applies throughout this repository. Read [HANDOVER.md](HANDOVER.md) for verified
 ## 4. Protect credentials, data and budgets
 
 - Keep keys, cookies, OAuth tokens, account details and private source material out of version control, prompts, logs, fixtures and handovers. Use local environment variables or a secret manager. Provide placeholders only.
-- Keep generated exports, caches, private assets and local databases out of commits. Commit only small, distributable fixtures or deterministic fixture generators. Check staged changes before publishing a repository update.
+- Keep generated exports, caches, private assets, sound libraries, model files and local databases out of commits. This repository is public. Commit only small, distributable fixtures or deterministic fixture generators. Check staged changes before publishing a repository update.
 - Default to zero paid spend unless the owner has authorised spending for that scope. Estimate usage, check the remaining job and channel budgets, record real charges separately and stop additional paid work at the limit. Continue useful offline work.
 - Send only the data needed by an authorised service. Never pass a whole episode, private library or credentials to a provider just because an adapter supports it. Use mocks in automated tests.
 - Keep draft creation, upload and public release distinct. Default to local export. Before any authorised upload, verify the channel, exact revision, visibility, timing and existing remote ID. Never silently switch accounts or repeat an uncertain submission.
@@ -39,13 +39,20 @@ Applies throughout this repository. Read [HANDOVER.md](HANDOVER.md) for verified
 - Record an episode, time range or source passage for factual claims. Mark interpretation and clearly label hypothetical stories. Flag contradictions, uncertain translations and unverified quotes. Keep manga-only details outside anime-only briefs.
 - Give every clip, illustration, track, sound effect, font and voice a provenance record with permitted use, channel scope, credits and restrictions. Exclude unresolved media from release. Permission to read a source does not establish permission to redistribute its media.
 - Use authorised voices and original or permitted visuals. If an exact shot is missing, use a clearly illustrative diagram or flag the gap. Never substitute another encounter as evidence. Do not design edits to evade rights detection.
+- Read the licence of every sound, font or music library before using it, and record what it allows. If it forbids sharing the files, keep them out of commits, build kits and any upload except the finished video.
 - Make titles and thumbnails accurate. Recheck current platform rules and disclosure obligations before release. Do not promise monetisation, earnings or a guaranteed result.
 
 ## 6. Keep audio, timing and captions consistent
 
 - Use **measured final narration** as the timing reference. Distinguish spoken words per minute from words per finished minute. Apply a pause allowance once.
 - Use integer frame or sample counts internally and convert only at boundaries. Keep captions readable, aligned, chronological and within the export. Store pronunciation overrides separately from display text.
-- Mute source dialogue by default. Mix permitted music and effects under the voice. Flag unexpected silence, clipping, unplanned frozen frames, repeated shots and cuts that reveal outcomes early.
+- Mute source audio by default, including its effects. Mix permitted music and effects under the voice. Flag unexpected silence, clipping, unplanned frozen frames, repeated shots and cuts that reveal outcomes early.
+- Take impacts from a licensed library. Do not generate them or lift them from footage, because the owner has rejected both. Filter out deep bass, vary repeated hits and land the loudest moment on the visual impact. Fewer effects beat more.
+- Keep the voice at least 12 dB above music and 9 dB above effects on average in every line.
+- Deliver finished cuts at 60 fps and keep edit positions on the 25 fps clock. Never blend old frames over new ones to hide flashing. Reduce brightness or slow the shot instead.
+- Keep large brightness swings to six a second or fewer, for viewers with photosensitive epilepsy.
+- Check that no shot runs past a cut in its source.
+- Say plainly when a reviewer could not listen to the audio. Measurements and speech recognition catch missing words and bad levels. They cannot judge tone or taste.
 - Validate source ranges and output streams. Test full decode and inspect chapter joins. For release, review the entire final cut for accuracy, pronunciation, pacing, sync, credits and disclosures.
 
 ## 7. Finish every change cleanly

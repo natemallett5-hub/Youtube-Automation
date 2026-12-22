@@ -47,3 +47,19 @@ Use the audience's own tapping finger as the clue. Establish four impacts, expla
 [Episode 12 synopsis](https://www.primevideo.com/detail/0Q4T043O8AJSPUGNJAZ2DNAAV2) establishes the rhythm and counter. [Episode 13 review](https://www.capsulecomputers.com.au/2014/01/hajime-no-ippo-rising-episode-13-impressions/) describes the retreat, the adjustment, the duck and the post-fight leg check. Tapping, the point of view inside the gloves and the sprint analogy are commentary. Check continuity against supplied episodes before sign-off.
 
 A longer source file is welcome. Log the source and allowed use, select original in/out points for the two distinct exchanges, check the camera angle and result, then cut to the narration. Keep source dialogue muted. Keep original illustrations clearly illustrative. The sampled channels supply editorial guidance only.
+
+## House style from the owner's reviews
+
+Recorded on 22 December 2026 against the [Sendo feint cut](edits/ippo-feint/README.md). These are the owner's reactions, so they outrank anything inferred from the reference channels.
+
+| Topic | Verdict | Use |
+|---|---|---|
+| Punch sounds from a real library | "so much better" | Default. Six rotating hits for flurries, one heavy hit with a short echo for the big moments, a dull thud for body shots. |
+| Generated booms and hits | "a bit much", mainly the deep bass and impacts | Avoid |
+| Punches lifted from the anime | "sounds like lasers" | Avoid |
+| 25 fps with repeated frames | "kind of laggy" | Deliver at 60 fps |
+| Ippo pronounced ee-po | Requested | Keep `Eepo` in the `say` list, `Ippo` on screen |
+
+The owner approved the whole cut as the quality bar, with minor tweaks possible later. Match its narrator, pacing, captions, callouts and score in longer videos unless told otherwise. One approval of a short cut does not prove the same pace holds for 18 minutes, so review the first chapter early.
+
+**Structure tried in this cut.** It opens on the claim that the most important punch never lands, replays the moment slowly, explains why the finisher needs a set-up, then walks through four numbered steps and returns to the opening image. The feint appears three times, each time with more context.

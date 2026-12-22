@@ -21,3 +21,15 @@ fixtures/
 *.mov
 *.srt
 *.ppm
+*.flac
+*.m4a
+*.ogg
+*.aif*
+*.webm
+*.zip
+*.onnx
+*.bin
+*.tar.*
+footage/
+sounds/
+build/

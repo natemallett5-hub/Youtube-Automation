@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "title": "The Punch That Hit Nothing",
+  "voice": {"engine": "kokoro", "voice": "am_michael:55+am_onyx:45", "speed": 1.0},
+  "lines": [
+    {"id": "hook", "gap": 0.35, "text": "The most important punch in this fight never touches anyone."},
+    {"id": "guard", "gap": 0.25, "text": "Watch Sendo's guard. He blocks it perfectly."},
+    {"id": "nothing", "gap": 0.6, "text": "There's just no punch there."},
+    {"id": "cost", "gap": 0.75, "text": "And that empty block is about to cost him the Japanese title."},
+    {"id": "after", "gap": 0.3, "text": "To see how, look at what Ippo was trying to set up."},
+    {"id": "roll", "gap": 0.2, "text": "This is Ippo's finisher, the Dempsey Roll. He throws his weight from side to side, and every swing loads the next one."},
+    {"id": "ponchai", "gap": 0.45, "text": "Against Ponchai, there was no way out of it."},
+    {"id": "catch", "gap": 0.2, "text": "But it has a catch. It works best on a man who's backing up."},
+    {"id": "sendo", "gap": 0.3, "text": "And Sendo doesn't back up. He steps in, and he swings from the floor."},
+    {"id": "buy", "gap": 0.55, "text": "So Ippo can't start with his best weapon. He has to buy time for it."},
+    {"id": "liver", "gap": 0.25, "text": "First, the body. The liver blow."},
+    {"id": "ribs", "gap": 0.3, "text": "Two of Sendo's ribs broke back in round five. Ippo's coach says later that he was a fraction slow from then on."},
+    {"id": "twitch", "gap": 0.3, "text": "So when that glove moves again, Sendo can't wait and see. He covers up."},
+    {"id": "blind", "gap": 0.35, "text": "Now he's blind behind his own arm. And Ippo is underneath it."},
+    {"id": "gazelle", "gap": 2.0, "text": "Gazelle Punch."},
+    {"id": "still", "gap": 0.3, "text": "And for one second, the man who always steps in is standing still."},
+    {"id": "needed", "gap": 7.4, "text": "Which is all the Dempsey Roll ever needed."},
+    {"id": "remember", "gap": 0.3, "text": "Everyone remembers the storm at the end."},
+    {"id": "turned", "gap": 0.45, "text": "But the fight turned on a punch that hit nothing but air."},
+    {"id": "close", "gap": 2.2, "text": "Ippo didn't break the guard. He told it where to go."}
+  ],
+  "say": {"Ippo's": "Eepo's", "Ippo": "Eepo"}
+}

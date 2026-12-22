@@ -6,7 +6,7 @@ from pathlib import Path
 
 from studio.fixture import make_fixture, tone
 from studio.job import read_job
-from studio.speech import Flite, SpeechSession, narrate, valid_take
+from studio.speech import Flite, Kokoro, SpeechSession, narrate, parse_blend, valid_take
 
 
 class MockVoice:
@@ -22,6 +22,29 @@ class MockVoice:
         if text == "timeout":
             raise TimeoutError("mock failure")
         tone(target, 1, 440)
+
+
+class MockSamples(bytes):
+    def astype(self, kind):
+        return self
+
+    def tobytes(self):
+        return bytes(self)
+
+
+class MockEngine:
+    def __init__(self):
+        self.styles = []
+
+    def get_voices(self):
+        return ["am_one", "am_two"]
+
+    def get_voice_style(self, name):
+        return {"am_one": 1.0, "am_two": 3.0}[name]
+
+    def create(self, text, voice, speed, lang):
+        self.styles.append(voice)
+        return MockSamples(4 * 24000), 24000
 
 
 class SpeechTests(unittest.TestCase):
@@ -86,3 +109,34 @@ class SpeechTests(unittest.TestCase):
         self.assertTrue(valid_take(path))
         self.assertEqual(session.take("Let's try the first test, then the second.", self.root), path)
         self.assertEqual(session.hits, 1)
+
+    def kokoro(self, **options):
+        for name in Kokoro.FILES:
+            path = self.root / name
+            if not path.exists():
+                path.write_bytes(name.encode())
+        return Kokoro(self.root, engine=MockEngine(), **{"voice": "am_one", **options})
+
+    def test_kokoro_blend_and_cache_identity(self):
+        provider = self.kokoro(voice="am_one:50+am_two:50")
+        session = SpeechSession(provider)
+        first = session.take("Hello.", self.root)
+        self.assertTrue(valid_take(first))
+        self.assertEqual(provider.engine.styles, [2.0])
+        for other in (self.kokoro(), self.kokoro(voice="am_one:50+am_two:50", speed=1.1)):
+            self.assertNotEqual(SpeechSession(other).take("Hello.", self.root), first)
+        # A different model file is a different voice, even under the same name.
+        (self.root / Kokoro.FILES[1]).write_bytes(b"changed")
+        changed = SpeechSession(self.kokoro(voice="am_one:50+am_two:50"))
+        self.assertNotEqual(changed.take("Hello.", self.root), first)
+
+    def test_kokoro_rejects_bad_setup(self):
+        with self.assertRaisesRegex(ValueError, "missing Kokoro model"):
+            Kokoro(self.root / "none", engine=MockEngine())
+        with self.assertRaisesRegex(ValueError, "unknown Kokoro voice"):
+            self.kokoro(voice="am_missing")
+        with self.assertRaisesRegex(ValueError, "speed"):
+            self.kokoro(speed=9)
+        for bad in ("", "../x", "am_one:0", "am_one+am_one", "am_one:x"):
+            with self.subTest(voice=bad), self.assertRaises(ValueError):
+                parse_blend(bad)

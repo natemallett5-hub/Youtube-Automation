@@ -2,6 +2,8 @@
 
 Build an offline, narration-led review cut from local audio, stills and video. This early command-line version creates an MP4, a separate SRT, a WAV master, the input job and an edit timeline. It makes no network calls or uploads.
 
+**Status.** The local renderer and narrator work. The first full edit, an 86-second essay with captions, score and effects, is in [edits/ippo-feint](edits/ippo-feint/README.md) and sets the quality bar. Clip matching, long episodes and publishing are not built yet.
+
 [Milestones](BUILD_PLAN.md) · [Project rules](AGENTS.md) · [Progress and next tasks](HANDOVER.md)
 
 ## Try the four-scene test
@@ -63,6 +65,23 @@ python3 -m studio render fixtures/demo/speech-v1.json
 For your own narration script, follow the render job format above, omit each scene's `audio` and optionally set `spoken_text` for pronunciation. The narrator reads `spoken_text` when present and preserves `text` for the subtitle. It writes `<job_id>-<revision>.json` next to the script. Pass that file to `render`. Keep scripts and their generated manifests in a private folder such as `assets/`.
 
 Edit a sentence and increment the revision to try a new take. The voice cache lives under `.cache/<channel_id>/<job_id>/` next to the script. It keys on spoken text and voice configuration. Verify shot offsets still fall inside the revised take. Renders currently re-encode all visuals. There is no paid provider in this build. Budget and failure behaviour use a mock with an in-memory allowance.
+
+## Use the free narrator
+
+Kokoro is a much more natural local voice. It costs nothing and sends nothing anywhere. Install the optional package and put `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) in `assets/kokoro/`.
+
+```sh
+pip install kokoro-onnx
+python3 -m studio narrate assets/script.json --engine kokoro
+```
+
+The default is a deep blend, `am_michael:55+am_onyx:45`. Pass `--voice` with a name or your own weights, `--speed` between 0.5 and 2, or `--models` for another folder. The cache also keys on the model files, so replacing a model makes new takes.
+
+## Make a full edit
+
+[edits/ippo-feint](edits/ippo-feint/README.md) adds word-timed captions, callouts, an original score, sound effects and 60 fps. Copy that folder to start another short essay, then change `script.json` and `cut.json`. These features are not part of the general renderer yet, which stays at 25 fps.
+
+Keep footage, sound packs, voice models and finished videos in `assets/` or outside the repository. They are ignored by Git, and most may not be shared.
 
 ## Long timing regression
 
