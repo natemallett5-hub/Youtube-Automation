@@ -50,3 +50,24 @@ Run `python3 -m studio render assets/job.json`. Each scene uses one local audio 
 - All shot positions are integer frames on a 25 fps clock, relative to the scene. The first shot starts at zero. Optional video source offsets use the same time base. Clips must cover the selected duration, including the final five-frame pause when applicable.
 - Audio is converted to mono 48 kHz. Each cue ends at the first whole frame covering the take. Five frames of silence follow. All later timestamps derive from the measured audio.
 - The versioned job is a render manifest. The planning brief and legacy starter ZIP use different formats. Automatic clip search, word alignment, publishing and long-form reliability are future milestones.
+
+## Try an offline synthetic voice
+
+The fixture generator also writes `script.json`. If your FFmpeg build includes the Flite filter, generate two short spoken takes and render a second cut. This is a timing voice for drafts. A normal render with supplied recordings works without Flite.
+
+```sh
+python3 -m studio narrate fixtures/demo/script.json --voice rms
+python3 -m studio render fixtures/demo/speech-v1.json
+```
+
+For your own narration script, follow the render job format above, omit each scene's `audio` and optionally set `spoken_text` for pronunciation. The narrator reads `spoken_text` when present and preserves `text` for the subtitle. It writes `<job_id>-<revision>.json` next to the script. Pass that file to `render`. Keep scripts and their generated manifests in a private folder such as `assets/`.
+
+Edit a sentence and increment the revision to try a new take. The voice cache lives under `.cache/<channel_id>/<job_id>/` next to the script. It keys on spoken text and voice configuration. Verify shot offsets still fall inside the revised take. Renders currently re-encode all visuals. There is no paid provider in this build. Budget and failure behaviour use a mock with an in-memory allowance.
+
+## Long timing regression
+
+```sh
+python3 -m unittest discover -s tests -p 'long_*.py' -v
+```
+
+This separate integration test renders two 1080p cuts in a temporary folder, covering two visual changes during a single take, the 180-second baseline and the 179-second revision. It verifies the captions after shortening the second take by one second. Allow time and local disk space for both exports.

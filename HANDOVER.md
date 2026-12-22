@@ -6,16 +6,16 @@
 
 ## Current snapshot
 
-**Build progress** `██░░░░░░░` **22% · 2 of 9 milestones**. Each completed milestone counts once. The bar measures acceptance criteria, not hours. Update this section and the log with each milestone.
+**Build progress** `███░░░░░░` **33% · 3 of 9 milestones**. Each completed milestone counts once. The bar tracks milestone acceptance. Remaining effort varies by milestone. Update this section and the log with each milestone.
 
 | Field | Last verified state |
 |---|---|
 | Updated | 2026-12-22 · Australia/Sydney · Codex |
 | Repository | [natemallett5-hub/Youtube-Automation](https://github.com/natemallett5-hub/Youtube-Automation) · main |
-| Base | `a5ca51f` · initial rules and handover |
+| Base | `a32f526` · M0 and M1 implementation |
 | Objective | Original 18–90 minute narrated videos, starting with one anime pilot |
-| Completed | M0 offline render and M1 validation, revision isolation and safe outputs |
-| Upcoming | M2 narration, timing edits, provider cache and budget tests, then M3 event-based asset review |
+| Completed | M0 offline render, M1 isolated validated jobs and M2 speech, timing and mock cost checks |
+| Upcoming | M3 visual matching and review, then M4 evidence-backed writing |
 | Spend and publishing | Zero spend. No remote generation or YouTube publishing. |
 | Blocker | None for local development. No production media or paid service credentials required for tests. |
 
@@ -31,11 +31,27 @@ python3 -m unittest discover -s tests -v
 
 The four generated colour cards and WAV tones produce 370 frames, 14.80 seconds on both streams and four SRT cues. Check `runs/example/timing/v1/` for the verified MP4, WAV, SRT and JSON. Eight tests covered the baseline, bad jobs, missing media, symlink escapes, timing, video trims, two jobs and a simulated final verification failure. The previous cut survived. Keep each revision immutable.
 
-## Next session · M2
+## Reproduce M2
 
-- Use `studio/render.py` and `studio/job.py` for a three-minute timing example with multiple shots per take. Replace one take and check every downstream cue, including the final end time.
-- Add an offline voice adapter and a mock billable adapter with input-aware caching and a hard spend cap. Avoid live paid calls. Record tests and limitations here.
-- Report progress as completed milestones out of nine with completed and upcoming tasks in updates. Preserve the distinction between offline fixtures and a real production.
+After the quick start, run the following from the repository root. The first two commands require the optional FFmpeg Flite filter. The long regression uses tones and runs independently.
+
+```sh
+python3 -m studio narrate fixtures/demo/script.json --voice rms
+python3 -m studio render fixtures/demo/speech-v1.json
+python3 -m unittest discover -s tests -p 'long_*.py' -v
+```
+
+- **Passed** — 13 quick tests including the eight above, plus one long integration test. All ran locally. Flite was available. A short spoken example used three shots in one take. The separate three-minute test produced 4,500 frames, then 4,475 after one take was shortened. All eight caption ranges across the two revisions matched.
+- **Voice cache** — A mock edit regenerated one take and reused three. Changing channels or voice settings generated new takes. Zero budget blocked the simulated paid call. An uncertain result blocked a repeat within the same session.
+- **Manual check** — The offline pipeline produced a separate 20.76-second boxing diagram preview, 519 frames, matching audio and video durations. The preview and graphics are external to the repository.
+- **Limits** — Scene-level captions only. A revised cut re-encodes all visuals. Budget and unknown outcomes are in-memory simulations. A durable ledger and explicit spending authority are needed before connecting a paid service. No long-form episode, production TTS, live channel integration or upload has been tested.
+
+## Next session · M3
+
+1. Read the M3 acceptance row in [BUILD_PLAN.md](BUILD_PLAN.md). Start a separate asset catalogue and matching module alongside `studio/job.py`. Keep the current explicit render manifest usable.
+2. Map each requested beat to an event, opponent, reveal time and required length. Filter by allowed channel, usage record, event, reveal order and clip bounds before ranking. Track repeated ranges. Produce a permitted fallback or a review item with a reason for each miss.
+3. Test valid match, wrong opponent, premature reveal, trim overflow, duplicate shot, missing file and restricted rights with generated assets. Re-run the existing suites. Update this snapshot and session log with the new evidence.
+4. Keep progress updates in the form of a nine-step bar plus completed and upcoming work. Count a milestone only once its acceptance checks pass.
 
 ## Evidence from the separate prototype
 
@@ -85,6 +101,7 @@ ffmpeg -v error -xerror -i recap.mp4 -f null -
 |---|---|---|---|
 | 2026-12-22 | Codex | Drafted the three repository documents and verified the separate offline demo. No production build claimed. | Implement and test M0 in the repository. |
 | 2026-12-22 | Codex | M0 and M1 implemented in studio/ with README and eight tests. | Build the timing and speech tests for M2. |
+| 2026-12-22 | Codex | M2 local narration, scoped take cache, mock budget checks and three-minute retiming passed. | Implement M3 matching and review. |
 
 ## Update template
 

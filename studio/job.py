@@ -39,7 +39,7 @@ def asset(root, name, allowed):
     return path
 
 
-def read_job(path):
+def read_job(path, *, script=False):
     root = path.resolve().parent
     job = json.loads(path.read_text(encoding="utf-8"))
     fields(job, ("schema_version", "channel_id", "job_id", "revision", "scenes"))
@@ -51,15 +51,23 @@ def read_job(path):
         raise ValueError("scenes must be a nonempty list")
     seen = set()
     for scene in job["scenes"]:
-        fields(scene, ("id", "text", "audio", "shots"))
+        if script:
+            fields(scene, ("id", "text", "shots"), ("spoken_text",))
+        else:
+            fields(scene, ("id", "text", "audio", "shots"))
         name = identifier(scene["id"])
         if name in seen:
             raise ValueError(f"duplicate scene ID {name}")
         seen.add(name)
         text = scene["text"]
-        if not isinstance(text, str) or not text.strip() or len(text.splitlines()) != 1 or "-->" in text:
+        if not isinstance(text, str) or not text.strip() or len(text.splitlines()) != 1 or "\n" in text or "\r" in text or "-->" in text:
             raise ValueError(f"{name}: expected a single line of caption text")
-        scene["audio"] = asset(root, scene["audio"], AUDIO)
+        if script:
+            spoken = scene.get("spoken_text", text)
+            if not isinstance(spoken, str) or not spoken.strip() or "\x00" in spoken:
+                raise ValueError(f"{name}: invalid spoken_text")
+        else:
+            scene["audio"] = asset(root, scene["audio"], AUDIO)
         if not isinstance(scene["shots"], list) or not scene["shots"]:
             raise ValueError(f"{name}: shots must be a nonempty list")
         previous = -1

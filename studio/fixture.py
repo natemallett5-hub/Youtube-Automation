@@ -5,6 +5,8 @@ import struct
 import wave
 from pathlib import Path
 
+from .example import script
+
 COLORS = ["19336e", "ff6443", "204ab5", "172549"]
 
 
@@ -30,6 +32,7 @@ def make_fixture(folder):
                        "shots": [{"visual": picture, "at_frame": 0}]})
     job = {"schema_version": 1, "channel_id": "example", "job_id": "timing",
            "revision": "v1", "scenes": scenes}
+    (folder / "script.json").write_text(json.dumps(script(), indent=2) + "\n", encoding="utf-8")
     path = folder / "job.json"
     path.write_text(json.dumps(job, indent=2) + "\n", encoding="utf-8")
     return path

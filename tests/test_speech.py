@@ -1,0 +1,88 @@
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from studio.fixture import make_fixture, tone
+from studio.job import read_job
+from studio.speech import Flite, SpeechSession, narrate, valid_take
+
+
+class MockVoice:
+    def __init__(self):
+        self.config = {"provider": "test", "voice": "one"}
+        self.calls = []
+
+    def quote_cents(self, text):
+        return 5
+
+    def generate(self, text, target):
+        self.calls.append(text)
+        if text == "timeout":
+            raise TimeoutError("mock failure")
+        tone(target, 1, 440)
+
+
+class SpeechTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.provider = MockVoice()
+        self.path = make_fixture(self.root / "fixture")
+        self.script = json.loads(self.path.read_text())
+        for scene in self.script["scenes"]:
+            del scene["audio"]
+
+    def save(self):
+        self.path.write_text(json.dumps(self.script), encoding="utf-8")
+        return self.path
+
+    def test_budget_refusal_before_provider(self):
+        with self.assertRaisesRegex(ValueError, "budget"):
+            narrate(self.save(), SpeechSession(self.provider))
+        self.assertEqual(self.provider.calls, [])
+
+    def test_edit_regenerates_one_take(self):
+        session = SpeechSession(self.provider, 25)
+        first = read_job(narrate(self.save(), session))
+        self.script["revision"] = "v2"
+        self.script["scenes"][1]["spoken_text"] = "The second test."
+        edited = read_job(narrate(self.save(), session))
+        self.assertEqual(edited["scenes"][1]["text"], "Test tone 2")
+        self.assertEqual(session.hits, 3)
+        self.assertEqual(session.remaining, 0)
+        self.assertEqual(self.provider.calls[-1], "The second test.")
+        self.assertEqual([a["audio"] == b["audio"] for a, b in zip(first["scenes"], edited["scenes"])],
+                         [True, False, True, True])
+
+    def test_channel_scoping_and_voice_change(self):
+        session = SpeechSession(self.provider, 60)
+        narrate(self.save(), session)
+        self.script.update(channel_id="second", revision="v2")
+        narrate(self.save(), session)
+        self.script["revision"] = "v3"
+        self.provider.config["voice"] = "two"
+        narrate(self.save(), session)
+        self.assertEqual(len(self.provider.calls), 12)
+        self.assertEqual(session.hits, 0)
+
+    def test_no_retry_after_unknown_outcome_in_session(self):
+        session = SpeechSession(self.provider, 20)
+        with self.assertRaises(TimeoutError):
+            session.take("timeout", self.root)
+        with self.assertRaisesRegex(ValueError, "reconcile"):
+            session.take("timeout", self.root)
+        self.assertEqual(len(self.provider.calls), 1)
+        self.assertEqual(session.remaining, 15)
+
+    def test_flite_when_available(self):
+        filters = subprocess.check_output(["ffmpeg", "-hide_banner", "-filters"], timeout=15)
+        if b" flite " not in filters:
+            self.skipTest("This FFmpeg build has no Flite filter")
+        session = SpeechSession(Flite())
+        path = session.take("Let's try the first test, then the second.", self.root)
+        self.assertTrue(valid_take(path))
+        self.assertEqual(session.take("Let's try the first test, then the second.", self.root), path)
+        self.assertEqual(session.hits, 1)
